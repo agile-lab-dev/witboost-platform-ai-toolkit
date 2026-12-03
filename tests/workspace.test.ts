@@ -28,7 +28,7 @@ function installProjectSkills(target: string, version = packageVersion): void {
     `${JSON.stringify({
       version: 1,
       skills: {
-        "witboost-toolkit": { ref: `v${version}` },
+        "witboost-router": { ref: `v${version}` },
         "witboost-tech-adapter": { ref: `v${version}` },
       },
     })}\n`,
@@ -102,13 +102,32 @@ describe("workspace setup", () => {
       join(target, "skills-lock.json"),
       `${JSON.stringify({
         version: 1,
-        skills: { "witboost-toolkit": { ref: "v0.1.0" } },
+        skills: { "witboost-router": { ref: "v0.1.0" } },
       })}\n`,
     );
 
     expect(projectSkillIssues(target)).toEqual([
-      `Project skill witboost-toolkit uses ref v0.1.0, expected v${packageVersion}.`,
+      `Project skill witboost-router uses ref v0.1.0, expected v${packageVersion}.`,
       "Missing project skill witboost-tech-adapter in skills-lock.json.",
+    ]);
+  });
+
+  it("requires the renamed router skill when only the former name is installed", () => {
+    const target = workspace();
+    mkdirSync(target, { recursive: true });
+    writeFileSync(
+      join(target, "skills-lock.json"),
+      JSON.stringify({
+        version: 1,
+        skills: {
+          "witboost-toolkit": { ref: `v${packageVersion}` },
+          "witboost-tech-adapter": { ref: `v${packageVersion}` },
+        },
+      }),
+    );
+
+    expect(projectSkillIssues(target)).toEqual([
+      "Missing project skill witboost-router in skills-lock.json.",
     ]);
   });
 });

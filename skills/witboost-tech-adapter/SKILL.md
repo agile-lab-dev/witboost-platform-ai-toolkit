@@ -14,7 +14,6 @@ argument-hint: "Identify the target tech adapter or say that one must be created
 - A configured workspace is required only for Create, discovery among multiple repositories, or cross-entity work involving templates or policies.
 - Identify one target repository before reading or changing adapter behavior.
 - Create and Assess are operations selected from observable repository state, not permanent repository modes.
-- This domain pack is self-contained. Use `witboost-toolkit` only when the target entity is not known yet or the work spans multiple entity types.
 
 ## Reference Routing
 

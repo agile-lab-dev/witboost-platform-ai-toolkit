@@ -3,7 +3,7 @@
 ## Source Of Truth
 
 - `skills/` contains directly distributable Agent Skills.
-- `skills/witboost-toolkit` routes across domains.
+- `skills/witboost-router` routes across domains.
 - `skills/witboost-tech-adapter` contains the complete tech-adapter workflow.
 - `skills/witboost-template` and `skills/witboost-policy` remain explicitly incomplete until their contracts are designed.
 - `core/README.md` defines shared authoring semantics, not a runtime dependency.
