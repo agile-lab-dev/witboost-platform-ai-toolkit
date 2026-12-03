@@ -1,10 +1,10 @@
 ---
-name: witboost-toolkit
+name: witboost-router
 description: "Route work across the lifecycle of Witboost tech adapters, templates, and policies. Use when the target entity is unclear, multiple entity types are involved, or common workspace and decision rules are needed."
 argument-hint: "Describe the Witboost entity, repository, and desired lifecycle outcome."
 ---
 
-# Witboost Toolkit
+# Witboost Router
 
 ## Purpose
 

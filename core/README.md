@@ -33,4 +33,4 @@ These names express intent, not identical implementation. Every domain pack defi
 | Template | `witboost-template` | Structure only |
 | Policy | `witboost-policy` | Structure only |
 
-`witboost-toolkit` is the cross-domain router.
+`witboost-router` is the cross-domain router.

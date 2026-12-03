@@ -27,7 +27,7 @@ function installProjectSkills(workspace: string): void {
     `${JSON.stringify({
       version: 1,
       skills: {
-        "witboost-toolkit": { ref: `v${packageVersion}` },
+        "witboost-router": { ref: `v${packageVersion}` },
         "witboost-tech-adapter": { ref: `v${packageVersion}` },
       },
     })}\n`,

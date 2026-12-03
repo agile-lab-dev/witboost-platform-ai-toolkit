@@ -16,7 +16,7 @@ import { type TechAdapterLanguage, loadScaffolds } from "./scaffolds.js";
 const packageRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const packageJsonPath = join(packageRoot, "package.json");
 const scaffoldsPath = join(packageRoot, "config/scaffolds.json");
-const requiredSkills = ["witboost-toolkit", "witboost-tech-adapter"];
+const requiredSkills = ["witboost-router", "witboost-tech-adapter"];
 
 function packageVersion(): string {
   const pkg = JSON.parse(readFileSync(packageJsonPath, "utf8")) as { version: string };

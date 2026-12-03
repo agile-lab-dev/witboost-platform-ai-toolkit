@@ -6,7 +6,7 @@ import { parse as parseYaml } from "yaml";
 const root = resolve(__dirname, "..");
 const skillsRoot = resolve(root, "skills");
 const expectedSkills = [
-  "witboost-toolkit",
+  "witboost-router",
   "witboost-tech-adapter",
   "witboost-template",
   "witboost-policy",
