@@ -16,16 +16,25 @@ The toolkit provides Agent Skills that guide requirements gathering, design, imp
 
 You need a coding agent that supports Agent Skills.
 
-From the repository where you want to work, install the skills:
+From the workspace where you want to work, install the skills from the same release as the CLI:
 
 ```bash
-npx skills add agile-lab-dev/witboost-platform-ai-toolkit \
+TOOLKIT_VERSION=0.4.0
+npx skills@1.11.0 add "agile-lab-dev/witboost-platform-ai-toolkit@v${TOOLKIT_VERSION}" \
   --skill witboost-router \
   --skill witboost-tech-adapter \
   --skill witboost-template
 ```
 
 Select your coding agent and **Project** scope when prompted. This creates `skills-lock.json` in the current workspace and makes the setup reproducible. Use **Global** only for personal skills that should be available across all your workspaces.
+
+Use the pinned installer and an explicit release tag: an unpinned source or an older installer can leave the lock without the `ref` required by `setup`. Run skill installation and workspace setup from the same directory.
+
+### Migrating from 0.3.x
+
+Release `0.4.0` renames the router skill from `witboost-toolkit` to `witboost-router`. Re-run the installation above with Project scope in your existing workspace, then run `setup` and `doctor` with CLI version `0.4.0`. Remove the obsolete `witboost-toolkit` skill with `npx skills@1.11.0 remove witboost-toolkit` if it is still installed.
+
+The CLI executable remains `witboost-toolkit`, and the workspace manifest remains at `.witboost-toolkit/manifest.json`. No asset repositories need to be recreated.
 
 You can install all the skills, or just the ones you need.
 
@@ -39,10 +48,12 @@ Having all of this placed within the same "workspace" would allow your coding ag
 You can leverage the following commands to prepare the structure of your workspace.
 
 ```bash
-TOOLKIT_VERSION="$(npm view @witboost/platform-team-ai-toolkit version)"
+TOOLKIT_VERSION=0.4.0
 npx @witboost/platform-team-ai-toolkit@"${TOOLKIT_VERSION}" setup --dir .
 npx @witboost/platform-team-ai-toolkit@"${TOOLKIT_VERSION}" doctor --dir .
 ```
+
+If `setup` fails, resolve its errors before running `doctor`: the workspace manifest is created only after setup succeeds.
 
 This will be the result.
 
