@@ -47,6 +47,10 @@ export function projectSkillIssues(workspace: string, toolkitVersion = packageVe
     const entry = lock.skills[skill];
     if (!entry) {
       issues.push(`Missing project skill ${skill} in skills-lock.json.`);
+    } else if (entry.ref === undefined) {
+      issues.push(
+        `Project skill ${skill} has no release ref in skills-lock.json. Reinstall with npx skills@1.11.0 add agile-lab-dev/witboost-platform-ai-toolkit@${expectedRef} --skill ${skill} using Project scope.`,
+      );
     } else if (entry.ref !== expectedRef) {
       issues.push(`Project skill ${skill} uses ref ${String(entry.ref)}, expected ${expectedRef}.`);
     }

@@ -130,4 +130,29 @@ describe("workspace setup", () => {
       "Missing project skill witboost-router in skills-lock.json.",
     ]);
   });
+
+  it("explains how to reinstall a skill whose lock has no release ref", () => {
+    const target = workspace();
+    mkdirSync(target, { recursive: true });
+    writeFileSync(
+      join(target, "skills-lock.json"),
+      JSON.stringify({
+        version: 2,
+        skills: {
+          "witboost-router": {
+            source: "agile-lab-dev/witboost-platform-ai-toolkit",
+            sourceType: "github",
+            computedHash: "fixture",
+          },
+          "witboost-tech-adapter": { ref: `v${packageVersion}` },
+        },
+      }),
+    );
+
+    expect(projectSkillIssues(target)).toEqual([
+      `Project skill witboost-router has no release ref in skills-lock.json. Reinstall with npx skills@1.11.0 add agile-lab-dev/witboost-platform-ai-toolkit@v${packageVersion} --skill witboost-router using Project scope.`,
+    ]);
+    expect(() => setupWorkspace(target)).toThrow("has no release ref");
+    expect(existsSync(join(target, MANIFEST_PATH))).toBe(false);
+  });
 });
