@@ -1,4 +1,4 @@
-# Witboost AI Toolkit
+# Witboost Platform AI Toolkit
 
 Build and evolve Witboost tech adapters and templates with your AI coding agent.
 
